@@ -1,34 +1,45 @@
-name: CI Automation Test
+name: CI Automation Test Suite
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, "feat/**" ]
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout Code
-      uses: actions/checkout@v4
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-    - name: Set up JDK 17
-      uses: actions/setup-java@v4
-      with:
-        java-version: '17'
-        distribution: 'temurin'
-        cache: maven
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
 
-    - name: Run Tests
-      run: mvn clean test
+      - name: Run JUnit 5 Smoke Tests
+        run: mvn -B clean test -Dgroups=smoke
 
-    - name: Upload Test Report
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: test-reports
-        path: target/surefire-reports/
+      - name: Run Full JUnit 5 Controller Unit Tests
+        run: mvn -B test -Dtest=*ControllerTest
 
+      - name: Run TestNG Suite (Groups, DataProvider, Listeners)
+        run: mvn -B test -Ptestng
+
+      - name: Upload Test Report & Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-execution-results
+          path: |
+            target/surefire-reports/
+            screenshots/
+          if-no-files-found: warn

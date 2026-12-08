@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title description">
+  <title id="title">Premium Café</title>
+  <desc id="description">Logo hình tròn màu xanh sage và vàng kem, chữ P kết hợp tách cà phê, dòng chữ Premium Café.</desc>
+  <rect width="1024" height="1024" fill="#fff"/>
+
+  <circle cx="512" cy="512" r="493" fill="#718b76" stroke="#e5d7a5" stroke-width="7"/>
+  <circle cx="512" cy="512" r="469" fill="none" stroke="#f4e8ba" stroke-width="4"/>
+  <circle cx="512" cy="512" r="447" fill="none" stroke="#e7d9a7" stroke-width="3"/>
+  <path d="M115 333a414 414 0 0 1 794 0M115 692a414 414 0 0 0 794 0" fill="none" stroke="#f4e8ba" stroke-width="4"/>
+
+  <path d="m512 117 7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#f3e4a9"/>
+
+  <text x="321" y="584" fill="#f2e1a4" font-family="Georgia, 'Times New Roman', serif" font-size="568" font-weight="700">P</text>
+
+  <g fill="none" stroke="#f2e1a4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M496 390c-34-34 29-59 11-94-9-18-5-37 11-52" stroke-width="10"/>
+    <path d="M526 389c-25-28 39-49 28-82-5-15 1-28 13-40" stroke-width="9"/>
+    <path d="M553 392c-18-22 30-39 27-63" stroke-width="8"/>
+  </g>
+
+  <g stroke="#f2e1a4" stroke-linejoin="round">
+    <path d="M625 422c55-31 91-7 83 31-6 29-33 46-73 55" fill="none" stroke-width="8"/>
+    <path d="M626 432c34-18 56-4 51 17-4 17-20 28-43 35" fill="none" stroke-width="5"/>
+    <path d="M426 414c4 77 36 125 102 133 66-8 96-56 101-133" fill="#718b76" stroke-width="9"/>
+    <ellipse cx="527" cy="414" rx="101" ry="25" fill="#718b76" stroke-width="9"/>
+    <ellipse cx="527" cy="414" rx="81" ry="12" fill="#e8d894" stroke-width="4"/>
+    <path d="M439 546c37 22 116 26 177-1-24 35-61 52-103 53-32-3-57-19-74-52z" fill="none" stroke-width="8"/>
+    <path d="M450 566c38 20 113 23 156 1" fill="none" stroke-width="5"/>
+  </g>
+
+  <g fill="#f2e1a4">
+    <path d="M590 602c17-16 39-17 59-15-12 18-32 28-55 25l-12 8z"/>
+    <path d="M530 616c14-12 32-11 47-6-12 14-27 19-44 14l-11 5z"/>
+  </g>
+
+  <text x="512" y="772" fill="#fff4cf" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="700" letter-spacing="4" text-anchor="middle" textLength="748" lengthAdjust="spacingAndGlyphs">PREMIUM</text>
+  <path d="M243 824h132M649 824h132" stroke="#f2e1a4" stroke-width="4"/>
+  <text x="512" y="850" fill="#fff4cf" font-family="Georgia, 'Times New Roman', serif" font-size="66" letter-spacing="11" text-anchor="middle">CAFÉ</text>
+
+  <path d="M183 798a414 414 0 0 0 658 0" fill="none" stroke="#f4e8ba" stroke-width="4"/>
+</svg>

@@ -1,0 +1,8 @@
+# Template cau hinh SMTP - Sao chep thanh email.properties khi chay local (KHONG commit file that)
+smtp.host=smtp.gmail.com
+smtp.port=587
+smtp.username=DUMMY_SMTP_USER_DO_NOT_USE@example.com
+smtp.password=DUMMY_SMTP_PASSWORD_DO_NOT_USE
+smtp.from=DUMMY_SMTP_USER_DO_NOT_USE@example.com
+smtp.auth=true
+smtp.starttls=true

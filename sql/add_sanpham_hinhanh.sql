@@ -1,0 +1,9 @@
+IF COL_LENGTH('SanPham', 'HinhAnh') IS NULL
+BEGIN
+    ALTER TABLE SanPham ADD HinhAnh NVARCHAR(255) NULL;
+END;
+
+IF COL_LENGTH('SanPham', 'ThanhPhan') IS NULL
+BEGIN
+    ALTER TABLE SanPham ADD ThanhPhan NVARCHAR(500) NULL;
+END;

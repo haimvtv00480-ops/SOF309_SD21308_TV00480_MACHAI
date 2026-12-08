@@ -1,54 +1,99 @@
 package com.poly.sof309.ui.tests;
 
+import com.poly.sof309.ui.pages.ForgotPasswordPage;
 import com.poly.sof309.ui.pages.LoginPage;
+import com.poly.sof309.ui.pages.RegisterPage;
+import com.poly.sof309.ui.utils.DriverManager;
+import com.poly.sof309.ui.utils.ScreenshotOnFailureExtension;
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import java.time.Duration;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * =========================================================================
- * [Y4] KỊCH BẢN CHẠY SELENIUM TEST TRÊN TRÌNH DUYỆT THỰC TẾ
- * Hỗ trợ cả chế độ có giao diện (Local) và chế độ Headless (GitHub Actions).
- * =========================================================================
+ * [Y4] Kich ban Selenium UI Test (POM) cho Xac thuc QuanLyCafe.
+ * Chay bang lenh: mvn test -Dui.tests.enabled=true -Dapp.baseUrl=http://localhost:8080/QuanLyCafe
  */
+@ExtendWith(ScreenshotOnFailureExtension.class)
+@EnabledIfSystemProperty(named = "ui.tests.enabled", matches = "true")
 public class LoginTest {
+
     private WebDriver driver;
     private LoginPage loginPage;
-    private final String BASE_URL = "http://localhost:8080/login"; // URL web của sinh viên
+    private RegisterPage registerPage;
+    private ForgotPasswordPage forgotPasswordPage;
+    private String baseUrl;
 
     @BeforeEach
     public void setUp() {
-        ChromeOptions options = new ChromeOptions();
-        // Kiểm tra nếu đang chạy trên CI/CD GitHub Actions thì tự bật Headless
-        if (Boolean.parseBoolean(System.getenv("CI"))) {
-            options.addArguments("--headless=new");
-            options.addArguments("--no-sandbox");
-            options.addArguments("--disable-dev-shm-usage");
-        }
-        
-        driver = new ChromeDriver(options);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
-        driver.manage().window().maximize();
+        driver = DriverManager.initDriver();
+        baseUrl = DriverManager.getBaseUrl();
         loginPage = new LoginPage(driver);
+        registerPage = new RegisterPage(driver);
+        forgotPasswordPage = new ForgotPasswordPage(driver);
     }
 
     @AfterEach
     public void tearDown() {
-        if (driver != null) {
-            driver.quit();
-        }
+        DriverManager.quitDriver();
     }
 
     @Test
-    @DisplayName("Test giao diện đăng nhập thành công")
-    @Disabled("Bỏ comment @Disabled khi đã khởi động web ở local để chạy thật")
-    public void testLoginSuccessUI() {
-        driver.get(BASE_URL);
-        loginPage.login("admin", "123");
-        Assertions.assertTrue(driver.getCurrentUrl().contains("/home") || driver.getCurrentUrl().contains("/dashboard"),
-                "Sau khi đăng nhập thành công phải chuyển về trang chủ");
+    @Tag("smoke")
+    @DisplayName("TC_AUTH_01: Dang nhap thanh cong vai tro Admin chuyen ve /dashboard")
+    public void testAdminLoginSuccessUI() {
+        String adminUser = System.getProperty("test.admin.user", "admin");
+        String adminPass = System.getProperty("test.admin.pass", "123456");
+
+        loginPage.open(baseUrl);
+        loginPage.login(adminUser, adminPass);
+
+        assertTrue(loginPage.getCurrentUrl().contains("/dashboard"),
+                "Admin dang nhap thanh cong phai chuyen ve /dashboard");
+    }
+
+    @ParameterizedTest
+    @Tag("regression")
+    @DisplayName("TC_AUTH_07: Dang nhap that bai voi cac bo du lieu sai")
+    @CsvSource({
+            "'admin', 'WrongPass_DoNotMatch'",
+            "'0999999999', '123456'",
+            "'nonexistent_user', 'Invalid123'"
+    })
+    public void testLoginInvalidCredentialsUI(String loginId, String password) {
+        loginPage.open(baseUrl);
+        loginPage.login(loginId, password);
+
+        assertTrue(loginPage.getCurrentUrl().contains("/login"),
+                "Dang nhap that bai phai giu nguyen trang /login");
+        assertTrue(loginPage.getErrorMessage().contains("Sai số điện thoại hoặc mật khẩu"),
+                "Phai hien thi thong bao loi dang nhap");
+    }
+
+    @Test
+    @Tag("regression")
+    @DisplayName("TC_REG_05: Dang ky that bai khi xac nhan mat khau khong khop")
+    public void testRegisterPasswordMismatchUI() {
+        registerPage.open(baseUrl);
+        registerPage.register("Khach Auto Test", "0987654321", "Pass1234", "Pass5678",
+                "autotest@example.com", "Can Tho");
+
+        assertTrue(registerPage.getErrorMessage().contains("Xác nhận mật khẩu không khớp"),
+                "Phai bao loi xac nhan mat khau khong khop");
+    }
+
+    @Test
+    @Tag("regression")
+    @DisplayName("TC_PWD_02: Quen mat khau bao loi khi email khong ton tai")
+    public void testForgotPasswordUnknownEmailUI() {
+        forgotPasswordPage.open(baseUrl);
+        forgotPasswordPage.requestOtp("unknown_user_9999@example.com");
+
+        assertTrue(forgotPasswordPage.getErrorMessage().contains("Không tìm thấy tài khoản"),
+                "Phai bao loi khong tim thay tai khoan gan voi email");
     }
 }
-

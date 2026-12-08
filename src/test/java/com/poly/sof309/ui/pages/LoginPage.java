@@ -4,47 +4,62 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 /**
- * =========================================================================
- * [Y4] MẪU PAGE OBJECT MODEL (POM) CHO TRANG ĐĂNG NHẬP
- * Class này chỉ quản lý các phần tử (Locator) và hành động trên trang Web.
- * =========================================================================
+ * [Y4] Page Object Model cho trang Dang nhap (/views/auth/login.jsp).
  */
-public class LoginPage {
-    private WebDriver driver;
+public class LoginPage extends BasePage {
 
-    // 1. Định nghĩa các Locator trên trang đăng nhập của web cá nhân
-    private By txtUsername = By.id("username");
-    private By txtPassword = By.id("password");
-    private By btnLogin = By.xpath("//button[@type='submit']");
-    private By lblErrorMessage = By.id("error-message");
+    private final By txtLoginId = By.id("loginId");
+    private final By txtPassword = By.id("password");
+    private final By btnLogin = By.cssSelector("button.btn-login");
+    private final By lnkRegister = By.cssSelector("a.btn-register");
+    private final By lnkForgotPassword = By.cssSelector(".auth-links a");
+    private final By lblErrorMessage = By.cssSelector(".error-message");
+    private final By lblSuccessMessage = By.cssSelector(".success-message");
+    private final By lblSessionExpired = By.cssSelector(".session-expired-message");
 
     public LoginPage(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
     }
 
-    // 2. Các hành động nghiệp vụ
-    public void enterUsername(String username) {
-        driver.findElement(txtUsername).clear();
-        driver.findElement(txtUsername).sendKeys(username);
+    public void open(String baseUrl) {
+        driver.get(baseUrl + "/login");
+    }
+
+    public void enterLoginId(String loginId) {
+        type(txtLoginId, loginId);
     }
 
     public void enterPassword(String password) {
-        driver.findElement(txtPassword).clear();
-        driver.findElement(txtPassword).sendKeys(password);
+        type(txtPassword, password);
     }
 
     public void clickLogin() {
-        driver.findElement(btnLogin).click();
+        click(btnLogin);
     }
 
-    public void login(String username, String password) {
-        enterUsername(username);
+    public void login(String loginId, String password) {
+        enterLoginId(loginId);
         enterPassword(password);
         clickLogin();
     }
 
+    public void goToRegister() {
+        click(lnkRegister);
+    }
+
+    public void goToForgotPassword() {
+        click(lnkForgotPassword);
+    }
+
     public String getErrorMessage() {
-        return driver.findElement(lblErrorMessage).getText();
+        return getVisibleText(lblErrorMessage);
+    }
+
+    public String getSuccessMessage() {
+        return getVisibleText(lblSuccessMessage);
+    }
+
+    public String getSessionExpiredMessage() {
+        return getVisibleText(lblSessionExpired);
     }
 }
-
