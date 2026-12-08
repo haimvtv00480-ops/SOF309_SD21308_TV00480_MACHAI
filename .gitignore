@@ -33,3 +33,12 @@ HUONG_DAN_TRIEN_KHAI_ASSIGNMENT_GITHUB.md
 03-lecture-materials/
 05-ai-prompt-library/
 SOF304*
+
+# Sensitive local runtime configs (Never commit real credentials)
+.env
+.env.*
+!.env.example
+src/main/resources/email.properties
+src/main/resources/sepay.properties
+src/main/resources/META-INF/persistence.xml
+test-output/

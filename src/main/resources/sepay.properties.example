@@ -1,0 +1,4 @@
+# Template cau hinh SePay - Sao chep thanh sepay.properties khi chay local (KHONG commit file that)
+sepay.account=DUMMY_BANK_ACCOUNT_DO_NOT_USE
+sepay.bank=MB
+sepay.apiKey=DUMMY_SEPAY_API_KEY_DO_NOT_USE
